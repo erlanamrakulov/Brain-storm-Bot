@@ -1,0 +1,44 @@
+{
+  "users": {
+    "6952547584": {
+      "id": "6952547584",
+      "name": "Munisaxon Abdimitalova",
+      "username": null,
+      "totalScore": 0,
+      "dailyScores": {},
+      "completedTests": 0,
+      "answers": 7,
+      "correctAnswers": 4,
+      "registeredAt": "2026-11-07T14:35:28.690Z"
+    },
+    "8732460124": {
+      "id": "8732460124",
+      "name": "Developer Mr. Erlan",
+      "username": "Eamrakulov",
+      "totalScore": 0,
+      "dailyScores": {},
+      "completedTests": 0,
+      "answers": 0,
+      "correctAnswers": 0,
+      "registeredAt": "2026-11-07T14:35:38.526Z",
+      "dailyStats": {}
+    },
+    "7322950473": {
+      "id": "7322950473",
+      "name": "Maftuna Yuldasheva",
+      "username": null,
+      "totalScore": 13,
+      "dailyScores": {
+        "2026-11-07": 13
+      },
+      "completedTests": 1,
+      "answers": 5,
+      "correctAnswers": 2,
+      "registeredAt": "2026-11-07T14:37:04.544Z"
+    }
+  },
+  "meta": {
+    "createdAt": "2026-11-07T14:35:27.684Z",
+    "updatedAt": "2026-11-07T14:47:58.016Z"
+  }
+}
