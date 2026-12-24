@@ -1,5 +1,17 @@
 {
   "users": {
+    "1588698472": {
+      "id": "1588698472",
+      "name": "𝓑𝓪𝓻𝓬𝓱𝓲𝓷𝓸𝔂",
+      "username": null,
+      "totalScore": 0,
+      "dailyScores": {},
+      "dailyStats": {},
+      "completedTests": 0,
+      "answers": 0,
+      "correctAnswers": 0,
+      "registeredAt": "2026-11-07T15:07:08.653Z"
+    },
     "6952547584": {
       "id": "6952547584",
       "name": "Munisaxon Abdimitalova",
@@ -39,6 +51,6 @@
   },
   "meta": {
     "createdAt": "2026-11-07T14:35:27.684Z",
-    "updatedAt": "2026-11-07T14:47:58.016Z"
+    "updatedAt": "2026-11-07T15:08:37.127Z"
   }
 }
