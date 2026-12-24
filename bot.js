@@ -1169,14 +1169,56 @@ bot.hears('📣 Xabar yuborish', async ctx => {
   await ctx.reply('Barcha foydalanuvchilarga yuboriladigan xabar matnini yuboring. Bekor qilish: /cancel');
 });
 
+// bot.command('cancel', async ctx => {
+//   if (isAdmin(ctx)) {
+//     delete db.meta.adminAction;
+
+//     await saveDb();
+
+//     await ctx.reply('Amal bekor qilindi.', adminKeyboard());
+//   }
+// });
+
 bot.command('cancel', async ctx => {
-  if (isAdmin(ctx)) {
-    delete db.meta.adminAction;
+  const id = String(ctx.from.id);
+  let cancelled = false;
 
-    await saveDb();
-
-    await ctx.reply('Amal bekor qilindi.', adminKeyboard());
+  // Solo o'yinni bekor qilish
+  if (db.sessions[id]) {
+    clearTimer(`solo:${id}`);
+    delete db.sessions[id];
+    cancelled = true;
   }
+
+  // Kutilayotgan multiplayer xonasidan chiqish
+  const room = roomForPlayer(id);
+
+  if (room && room.status === 'waiting') {
+    room.players = room.players.filter(playerId => playerId !== id);
+
+    if (room.players.length === 0) {
+      delete db.rooms[room.code];
+    }
+
+    cancelled = true;
+  }
+
+  // Admin panelidagi amalni bekor qilish
+  if (isAdmin(ctx) && db.meta.adminAction) {
+    delete db.meta.adminAction;
+    cancelled = true;
+  }
+
+  await saveDb();
+
+  if (cancelled) {
+    return ctx.reply(
+      '✅ Faol amal bekor qilindi. Endi yangi o‘yin boshlashingiz mumkin.',
+      mainKeyboard()
+    );
+  }
+
+  return ctx.reply('Sizda bekor qilinadigan faol amal mavjud emas.');
 });
 
 bot.command('user', async ctx => {
