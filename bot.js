@@ -366,9 +366,18 @@ async function startSolo(ctx, count, difficulty) {
   const id = String(ctx.from.id);
   const u = ensureUser(ctx.from);
 
+  // if (
+  //   db.sessions[id] ||
+  //   Object.values(db.rooms).some(r => r.players?.includes(id) && r.status === 'running')
+  // ) {
+  //   return ctx.reply('Sizda faol o‘yin mavjud. Avval uni yakunlang.');
+  // }
+
   if (
-    db.sessions[id] ||
-    Object.values(db.rooms).some(r => r.players?.includes(id) && r.status === 'running')
+    (db.sessions[id] && db.sessions[id].type !== 'setup') ||
+    Object.values(db.rooms).some(
+      r => r.players?.includes(id) && r.status === 'running'
+    )
   ) {
     return ctx.reply('Sizda faol o‘yin mavjud. Avval uni yakunlang.');
   }
@@ -542,7 +551,7 @@ async function finishRoom(code) {
   for (const id of r.players) {
     try {
       await bot.telegram.sendMessage(id, 'Asosiy menyu', mainKeyboard());
-    } catch {}
+    } catch { }
   }
 }
 
